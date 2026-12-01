@@ -23,7 +23,8 @@ home('[href],[src]').each((_, node) => {
   for (const attribute of ['href', 'src']) {
     const value = home(node).attr(attribute);
     if (value && !/^(?:#|\/|[a-z]+:)/i.test(value)) {
-      home(node).attr(attribute, new URL(value, 'https://sophistd.github.io/ClaudeBar-docs/designs/').pathname);
+      const resolved = new URL(value, 'https://sophistd.github.io/ClaudeBar-docs/designs/');
+      home(node).attr(attribute, `${resolved.pathname}${resolved.search}`);
     }
   }
 });

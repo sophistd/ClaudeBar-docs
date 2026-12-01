@@ -15,11 +15,11 @@ import { GATES, CAMERA, trailCss } from './home-tokens.mjs';
 const docs = (path = '') => `/ClaudeBar-docs/zh/${path}`;
 const esc = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const releasesUrl = RELEASE.notes.replace(/\/tag\/[^/]+$/, '');
-const arrow = '<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>';
-const downloadIcon = '<svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8m-3.5-3.5L8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>';
+const arrow = '<svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>';
+const downloadIcon = '<svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8m-3.5-3.5L8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>';
 
 /** 应用图标的门框几何：只作页头与页脚的品牌标记，不进 3D 场景。 */
-export const portalMark = (cls = 'mark') => `<svg class="${cls}" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M15.2 6v-.4a2.8 2.8 0 0 0-2.8-2.8H5.6a2.8 2.8 0 0 0-2.8 2.8v6.8a2.8 2.8 0 0 0 2.8 2.8h6.8a2.8 2.8 0 0 0 2.8-2.8V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="9" r="1.2" fill="currentColor"/></svg>`;
+export const portalMark = (cls = 'mark') => `<svg class="${cls}" width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M15.2 6v-.4a2.8 2.8 0 0 0-2.8-2.8H5.6a2.8 2.8 0 0 0-2.8 2.8v6.8a2.8 2.8 0 0 0 2.8 2.8h6.8a2.8 2.8 0 0 0 2.8-2.8V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="9" r="1.2" fill="currentColor"/></svg>`;
 
 // ============================================================================
 //  章节：id、索引名、镜头下标。山顶之后的平常滚动章节按访问频率排布（更新 → 路线）
@@ -87,7 +87,7 @@ const FOOTER_COLUMNS = [
 ];
 
 const bead = (key, inner) => `<span class="bead" data-bead="${key}" data-state="idle">${inner}</span>`;
-const icon = (paths) => `<svg viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
+const icon = (paths) => `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">${paths}</svg>`;
 const overlay = () => `<div class="overlay" data-overlay aria-hidden="true">
   ${bead('s', '<b>S</b>')}
   ${GATES.map((g) => bead(g.key, icon(g.icon))).join('\n  ')}
@@ -181,7 +181,7 @@ export function renderHome() {
 <title>ClaudeBar · 出口不对，就不出发</title><link rel="canonical" href="https://sophistd.github.io/ClaudeBar-docs/"/>
 <link rel="icon" href="../public/favicon.svg" type="image/svg+xml"/>
 <link rel="preload" href="../public/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="../public/styles/geist.css"/><link rel="stylesheet" href="../public/styles/ui-kit.css"/><style data-tokens>${trailCss()}</style><link rel="stylesheet" href="home.css"/><script>document.documentElement.classList.add('js')</script><script type="module" src="assets/home.bundle.js"></script></head>
+<link rel="stylesheet" href="../public/styles/geist.css"/><link rel="stylesheet" href="../public/styles/ui-kit.css"/><style data-tokens>${trailCss()}</style><link rel="stylesheet" href="home.css?v=${esc(RELEASE.version)}"/><script>document.documentElement.classList.add('js')</script><script type="module" src="assets/home.bundle.js?v=${esc(RELEASE.version)}"></script></head>
 <body class="home"><a class="skip" href="#main">跳至正文</a>
 <canvas class="stage" data-stage aria-hidden="true"></canvas>
 ${overlay()}
