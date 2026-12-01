@@ -65,8 +65,9 @@ test('Chinese Markdown and agent index match the visible language', async ({ pag
   const index = await request.get(`${base}zh/llms.txt`);
   expect(index.ok()).toBe(true);
   expect(await index.text()).toContain('# ClaudeBar 中文文档');
-  expect((await index.text()).match(/^- \[/gm)).toHaveLength(23);
+  expect((await index.text()).match(/^- \[/gm)).toHaveLength(24);
   expect(await index.text()).toContain('/markdown/zh/concepts/visual-guide.md');
+  expect(await index.text()).toContain('/markdown/zh/project/roadmap.md');
 });
 test('Chinese code tabs retain runnable commands and copy labels', async ({ page, context }) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
@@ -82,7 +83,7 @@ test('product root and documentation home navigation stay separate', async ({pag
   await page.goto(base);
   await expect(page.locator('h1')).toContainText('出口不对');
   await expect(page.locator('a').filter({hasText:'UI Kit'})).toHaveCount(0);
-  // 沉浸式首页在手机上也直接露出「产品 / 文档」两个链接，不再折叠进菜单
+  // 沉浸式首页在手机上也直接露出「产品 / 文档 / 路线图」三个链接，不再折叠进菜单
   await page.getByRole('navigation',{name:'站点导航',exact:true}).getByRole('link',{name:'文档',exact:true}).click();
   await expect(page).toHaveURL(`${base}zh/`);
   await (await revealLanguagePicker(page,'菜单')).selectOption({label:'English'});

@@ -8,11 +8,13 @@
  * [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
  */
 import { renderSiteNavigation } from '../public/scripts/site-navigation.mjs';
-import { RELEASE } from './release.mjs';
+import { RELEASE, RELEASES } from './release.mjs';
 import { kitButton } from './kit-source.mjs';
 import { GATES, CAMERA, trailCss } from './home-tokens.mjs';
 
 const docs = (path = '') => `/ClaudeBar-docs/zh/${path}`;
+const esc = (value) => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+const releasesUrl = RELEASE.notes.replace(/\/tag\/[^/]+$/, '');
 const arrow = '<svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>';
 const downloadIcon = '<svg class="icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8m-3.5-3.5L8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>';
 
@@ -20,11 +22,20 @@ const downloadIcon = '<svg class="icon" viewBox="0 0 16 16" fill="none" aria-hid
 export const portalMark = (cls = 'mark') => `<svg class="${cls}" viewBox="0 0 18 18" fill="none" aria-hidden="true"><path d="M15.2 6v-.4a2.8 2.8 0 0 0-2.8-2.8H5.6a2.8 2.8 0 0 0-2.8 2.8v6.8a2.8 2.8 0 0 0 2.8 2.8h6.8a2.8 2.8 0 0 0 2.8-2.8V12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="9" r="1.2" fill="currentColor"/></svg>`;
 
 // ============================================================================
-//  章节：id、索引名、镜头下标。最后一章（工作台）沿用山顶的镜头
+//  章节：id、索引名、镜头下标。山顶之后的平常滚动章节按访问频率排布（更新 → 路线）
 // ============================================================================
 export const CHAPTERS = [
   ['top', '总览', 0], ['start', '起点', 1], ['session', '隔离', 2], ['env', '对齐', 3], ['leak', '封堵', 4],
   ['gate', '门禁', 5], ['layers', '分层', 6], ['summit', '下载', 7], ['workbench', '工作台', 7],
+  ['updates', '更新', 7], ['roadmap', '路线', 7],
+];
+
+// 四阶段公开演进路线（与 src/content/docs/zh/project/roadmap.mdx 保持同一口径；符号 + 阶段名 + 状态徽标）
+const ROADMAP = [
+  ['事前分舱', 'v0.6.0', true, '<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/>'],
+  ['事中自愈', 'v0.6.4', true, '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>'],
+  ['会话重铸', 'v0.6.5', true, '<path d="M7 7h11l-3-3M17 17H6l3 3"/>'],
+  ['特权证成', '规划中', false, '<path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6l7-3z"/>'],
 ];
 
 /** 读数：键 · 值。全页只在页脚说一次「示意」。 */
@@ -64,7 +75,7 @@ const SHOTS = [
 const FOOTER_COLUMNS = [
   ['产品', [['门禁路径', 'network.html'], ['会话隔离', 'sessions.html'], ['获取方式', 'access.html']]],
   ['文档', [['认识 ClaudeBar', docs('start/introduction/')], ['首次配置', docs('start/first-setup/')], ['诊断指南', docs('guides/diagnostics/')], ['命令行参考', docs('reference/cli/')]]],
-  ['项目', [['保护边界', docs('concepts/security/')], ['验证记录', docs('project/status/')], ['常见问题', docs('project/faq/')], ['发布说明', RELEASE.notes]]],
+  ['项目', [['演进路线图', docs('project/roadmap/')], ['最近更新', '#updates'], ['保护边界', docs('concepts/security/')], ['验证记录', docs('project/status/')], ['常见问题', docs('project/faq/')], ['发布说明', RELEASE.notes]]],
 ];
 
 const bead = (key, inner) => `<span class="bead" data-bead="${key}" data-state="idle">${inner}</span>`;
@@ -87,7 +98,7 @@ ${gateCards.join('\n')}
   <div class="hold"><div class="board">
     <h2 id="summit-title">只走核过的那条路。</h2>
     <p class="body">装进菜单栏，每次出发前先核一遍。</p>
-    <p class="actions"><a class="get" href="${RELEASE.dmg}">${downloadIcon}<span>下载 ClaudeBar</span></a>${textLink('读安装说明', docs('start/installation/'))}</p>
+    <p class="actions"><a class="get" href="${RELEASE.dmg}">${downloadIcon}<span>下载 ClaudeBar</span></a>${textLink('读安装说明', docs('start/installation/'))}${textLink('看演进路线图', docs('project/roadmap/'))}</p>
     <p class="meta">${RELEASE.version} · macOS 14+ · Apple Silicon · SHA-256 <code>${RELEASE.sha}</code></p>
   </div></div>
 </section>
@@ -101,6 +112,33 @@ ${gateCards.join('\n')}
       ${SHOTS.map(([id, , file, alt], i) => `<figure class="shot" id="shot-${id}" role="tabpanel" aria-labelledby="tab-${id}"${i ? ' hidden' : ''}><img src="../public/screenshots/${file}" width="2080" height="1360" alt="${alt}" loading="lazy" decoding="async"/></figure>`).join('')}
     </div>
   </div>
+</section>
+<section class="chapter panel-section" id="updates" data-chapter data-shot="7" aria-labelledby="updates-title">
+  <div class="geist-panel cb-panel">
+    <div class="panel-head">
+      <h2 id="updates-title" class="text-heading-24">更新</h2>
+      ${kitButton(`<span>全部发布</span>${arrow}`, { href: esc(releasesUrl), variant: 'ghost small', className: 'cb-button' })}
+    </div>
+    <ul class="update-list">${RELEASES.slice(0, 3).map((r, i) => `<li><a class="update-row" href="${esc(r.notes)}">
+      <span class="cb-badge${i === 0 ? ' success' : ''}">${esc(r.version)}</span>
+      <span class="update-tags">${r.tags.map((tag) => `<span class="tag-chip">${esc(tag)}</span>`).join('')}</span>
+      ${r.date ? `<time class="update-date" datetime="${esc(r.date)}">${esc(r.shortDate)}</time>` : '<span class="update-date"></span>'}
+      ${arrow}
+    </a></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="chapter panel-section" id="roadmap" data-chapter data-shot="7" aria-labelledby="roadmap-title">
+  <div class="geist-panel cb-panel">
+    <div class="panel-head">
+      <h2 id="roadmap-title" class="text-heading-24">路线</h2>
+      ${kitButton(`<span>完整路线</span>${arrow}`, { href: docs('project/roadmap/'), variant: 'ghost small', className: 'cb-button' })}
+    </div>
+    <ol class="roadmap-grid">${ROADMAP.map(([name, tag, done, paths]) => `<li class="roadmap-item">
+      <span class="stage-icon" aria-hidden="true">${icon(paths)}</span>
+      <span class="stage-name">${name}</span>
+      <span class="cb-badge${done ? ' success' : ''}">${tag}</span>
+    </li>`).join('')}</ol>
+  </div>
 </section>`;
 
 const footer = () => `<footer class="foot"><div class="foot-inner">
@@ -110,7 +148,7 @@ const footer = () => `<footer class="foot"><div class="foot-inner">
 </div></footer>`;
 
 export function renderHome() {
-  if (CHAPTERS.length !== CAMERA.length + 1) throw new Error('章节与镜头数量不一致');
+  if (CHAPTERS.length < CAMERA.length) throw new Error('章节少于镜头数量');
   return `<!doctype html>
 <!-- [INPUT]: home-source.mjs 的公开文案与结构、home.css、assets/home.bundle.js。
      [OUTPUT]: ClaudeBar 山路纸带产品首页。

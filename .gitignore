@@ -3,4 +3,5 @@ dist/
 .astro/
 test-results/
 playwright-report/
+.claude/
 .DS_Store

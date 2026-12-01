@@ -7,8 +7,10 @@
  */
 import DefaultSidebar from '@astrojs/starlight/components/Sidebar.astro';
 import { renderSiteNavigation } from '../../public/scripts/site-navigation.mjs';
-const locale = Astro.locals.starlightRoute.entry.id.startsWith('zh') ? 'zh' : 'en';
+const entryId = Astro.locals.starlightRoute.entry.id;
+const locale = entryId.startsWith('zh') ? 'zh' : 'en';
+const section = entryId.endsWith('project/roadmap') ? 'roadmap' : 'docs';
 ---
-<div class="site-navigation" set:html={renderSiteNavigation('docs', locale)} />
+<div class="site-navigation" set:html={renderSiteNavigation(section, locale)} />
 <DefaultSidebar />
 <style>.site-navigation { margin-bottom: 1.5rem; }</style>

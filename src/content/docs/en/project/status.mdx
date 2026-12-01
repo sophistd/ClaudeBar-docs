@@ -7,7 +7,7 @@ audience: "All readers"
 prerequisites: "None."
 outcome: "Judge claims against their actual evidence."
 sidebar: {"order": 1}
-# [INPUT]: Existing public documentation baseline plus 2026-11-22 source review updates (Gecko sandbox, H17/P19/P05, ProtectionReceiptCard).
+# [INPUT]: Existing public documentation baseline plus 2026-11-28 (v0.6.4) source review updates (multi-channel parity, config autopilot, route fluctuation ledger, event-driven wakeup, Gecko/H17/P19/P05).
 # [OUTPUT]: Evidence baseline and unverified boundaries without process narration.
 # [POS]: Canonical MDX source shared by HTML and generated Markdown.
 # [PROTOCOL]: 变更时更新此头部，然后检查 CLAUDE.md
@@ -15,18 +15,18 @@ sidebar: {"order": 1}
 
 ## Documentation baseline
 
-Building on the initial **November 17, 2026** source review, this edition was updated against the source baseline reviewed on **November 22, 2026** (covering Gecko browser sandboxes, `H17` cross-profile same-engine risk detection, `P19` read-only CLI `userID` and Desktop `ant-did` binding audits, optional `blockDatacenterASN` fail-closed enforcement, and the live Protection Receipt card). These dates are source-review dates, not a versioned application release announcement.
+Building on the **November 17** and **November 22, 2026** reviews, this edition was updated against the **`v0.6.4` source baseline reviewed on November 28, 2026** (adding multi-channel secondary parity, post-configuration autopilot verification, bounded Desktop sleep/wake freeze leases, network-readiness backoff wakeup, route fluctuation ledger retry semantics for single-source missing ASN observations, and undo-journal checkpoint reconciliation, alongside Gecko sandboxes, `H17` same-engine overlap detection, `P19` read-only binding audits, and optional `blockDatacenterASN` enforcement). For in-progress and planned milestones, see the [product roadmap](/ClaudeBar-docs/project/roadmap/).
 
 ## Evidence ledger
 
 | Area | Evidence | Limit |
 | --- | --- | --- |
-| Platform and package targets | Manifest inspected | Not a tested OS/architecture matrix |
-| Gate lifecycle and recovery | State-machine code and fixture tests inspected, including multi-source country split, IP drift, and grace recovery | Not full-system validation across every network topology |
+| Platform and package targets | Manifest and scale/taste guard tests inspected | Not a tested OS/architecture hardware matrix |
+| Gate lifecycle, autopilot and recovery | State-machine code and 508 controlled unit/integration tests inspected, covering multi-source split, missing-ASN retry, network-ready wakeup, config autopilot, and secondary channel patrol | Not full-system validation across every live network topology and roaming transition |
 | Browser modes and cross-profile risk | Four-tier browser engine models (pure Chromium / Gecko / wrapped shell / WebKit), `H17` overlap analysis, and `P15` / `P19` audits inspected with fixture tests | Real long-lived multi-browser and multi-account sessions not externally certified |
 | CLI build, help and offline parsing | CLI product built; help and a credential-free loopback parse succeeded | No live proxy credentials or routing changes tested |
-| Diagnostic and repair commands | Implementations and redaction export logic inspected | Live diagnostics and state-changing commands not run here |
-| System extension and packaging | Source and scripts exist | Activation, signing and notarization not tested here |
+| Diagnostic and reversible repair journal | Implementations, pre-action checkpoint reconciliation, and redaction export logic inspected | Live diagnostics and host firewall mutations not run here |
+| System extension and packaging | Source, packaging scripts, and signing-identity guards inspected | Signed extension activation, fault injection, and whole-host traffic capture not tested here |
 
 These checks use controlled fixtures in a local environment. They do **not** prove account immunity from provider restrictions or whole-device traffic containment.
 

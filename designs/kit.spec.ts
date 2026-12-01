@@ -106,6 +106,10 @@ test('shared navigation connects product and docs without a kit entry',async({pa
  await expect(page).toHaveURL(/\/ClaudeBar-docs\/zh\/$/);
  if(isMobile)await page.getByRole('button',{name:'菜单',exact:true}).click();
  await expect(page.getByRole('navigation',{name:'站点导航',exact:true}).getByRole('link',{name:'UI Kit',exact:true})).toHaveCount(0);
+ await page.getByRole('navigation',{name:'站点导航',exact:true}).getByRole('link',{name:'路线图',exact:true}).click();
+ await expect(page).toHaveURL(/\/ClaudeBar-docs\/zh\/project\/roadmap\/$/);
+ if(isMobile)await page.getByRole('button',{name:'菜单',exact:true}).click();
+ await expect(page.getByRole('navigation',{name:'站点导航',exact:true}).getByRole('link',{name:'路线图',exact:true})).toHaveAttribute('aria-current','location');
 });
 
 // ---- 窄手机尺寸不让布局视口扩张掩盖横向溢出 ----
@@ -168,6 +172,15 @@ test('trail homepage: copy, gallery, links, accessibility and idle frames',async
  await page.getByRole('tab',{name:'检查与修复',exact:true}).click();
  await expect(page.locator('#shot-repair')).toBeVisible();await expect(page.locator('#shot-launchpad')).toBeHidden();
  await page.keyboard.press('ArrowRight');await expect(page.getByRole('tab',{name:'发前预检',exact:true})).toHaveAttribute('aria-selected','true');
+ // 更新与路线（按访问频率排序）：基于 Geist UI Kit 组件渲染
+ await goTo(page,'updates');
+ const updateCount=await page.locator('#updates .update-row').count();
+ expect(updateCount).toBeGreaterThanOrEqual(1);
+ expect(updateCount).toBeLessThanOrEqual(3);
+ await expect(page.locator('#updates .cb-badge').first()).toHaveText(/^v\d+\.\d+\.\d+/);
+ await goTo(page,'roadmap');
+ await expect(page.locator('#roadmap .roadmap-item')).toHaveCount(4);
+ await expect(page.locator('#roadmap')).toContainText('会话重铸');
  for(const img of await page.locator('img:visible').all())await img.evaluate((el:HTMLImageElement)=>el.decode());
  await settle(page);
  expect((await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa']).analyze()).violations).toEqual([]);

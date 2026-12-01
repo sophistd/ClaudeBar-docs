@@ -1,5 +1,16 @@
 [
   {
+    "tag_name": "v0.6.5",
+    "name": "ClaudeBar 0.6.5",
+    "body": "启用正式 Ed25519 离线商业授权验签（支持 CBAR1. 离线激活码与买断永久授权），并新增会话重铸（Session Remint）隔离与迁移工作流。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.6.5",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.6.5/ClaudeBar-0.6.5.dmg",
+    "sha256": "a4e96be00da006c5f76de089842ee111b2ab7aee088188e772738f4fe7c0a8e7",
+    "published_at": "2026-11-30T12:53:00Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
     "tag_name": "v0.6.4",
     "name": "ClaudeBar 0.6.4",
     "body": "波动掉线全自动自愈与多通道闭环加固：网络恢复与合盖唤醒立即唤醒超时退避重连（冲刷 Mihomo 陈旧连接后秒级重探，无需干等 1–5 分钟）；开启机房 ASN 拦截时不再因单源波动缺 ASN 误判为永久违规；冷启动/改配置/手动预检撞上瞬时代理超时自动有限次退避重试，不再撤销已有自动恢复；补齐副通道动态配置探针、自动恢复通知与修改上游后自动核验；包含 Sprint 8 自动驾驶收口与全链路状态机加固。",

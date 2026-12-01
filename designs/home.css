@@ -130,11 +130,31 @@ main{position:relative;z-index:4}
 .meta{margin:14px 0 0;font:400 12.5px var(--font-mono);color:var(--t2)}
 .meta code{font:inherit}
 
-/* 工作台：山顶之后的一段平常滚动 */
-.workbench{padding:16vh 24px 10vh}
-.has-webgl .workbench{min-height:auto;padding:16vh 24px 10vh}
+/* 工作台、更新与路线：山顶之后的平常滚动，复用 Vercel Geist token 与 UI Kit 组件 */
+.workbench{padding:16vh var(--geist-page-margin) 6vh}
+.has-webgl .workbench{min-height:auto;padding:16vh var(--geist-page-margin) 6vh}
+.panel-section{padding:var(--geist-gap) var(--geist-page-margin)}
+.has-webgl .panel-section{min-height:auto;padding:var(--geist-gap) var(--geist-page-margin)}
+#roadmap{padding-bottom:12vh}
 .bench{max-width:1120px;margin:0 auto;padding:28px;border-radius:var(--r4)}
 .bench h2{margin:0 0 18px;font:600 28px/1.2 var(--font-sans)}
+.geist-panel{max-width:var(--geist-page-width);margin:0 auto;padding:var(--geist-gap)}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:var(--geist-gap-half);margin-bottom:var(--geist-gap-half)}
+.panel-head h2{margin:0;color:var(--cb-ink)}
+.update-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--geist-gap-quarter)}
+.update-row{display:grid;grid-template-columns:88px minmax(0,1fr) 56px 16px;align-items:center;gap:var(--geist-gap-half);padding:var(--geist-gap-half) 16px;border-radius:var(--r3);
+  border:1px solid var(--cb-edge);background:var(--cb-inset);color:var(--cb-ink);text-decoration:none;transition:background-color var(--snap),border-color var(--snap)}
+.update-row:hover{background:var(--ds-gray-100);border-color:var(--cb-control-edge)}
+.update-tags{display:flex;align-items:center;gap:var(--geist-gap-quarter);flex-wrap:wrap;min-width:0}
+.tag-chip{padding:2px var(--geist-gap-quarter);border-radius:var(--r2);background:var(--ds-gray-200);color:var(--cb-ink);font:500 12px/18px var(--font-sans);white-space:nowrap}
+.update-date{font:400 12.5px var(--font-mono);color:var(--cb-muted);font-variant-numeric:tabular-nums;text-align:right}
+.update-row .arrow{width:14px;height:14px;color:var(--cb-muted)}
+.roadmap-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--geist-gap-half)}
+.roadmap-item{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:var(--r3);border:1px solid var(--cb-edge);background:var(--cb-inset);min-width:0}
+.stage-icon{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:var(--r2);background:var(--ds-gray-200);color:var(--cb-ink)}
+.stage-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stage-name{font:500 14px/20px var(--font-sans);color:var(--cb-ink);white-space:nowrap}
+.roadmap-item .cb-badge{margin-inline-start:auto;font-family:var(--font-mono)}
 .tabs{display:inline-flex;margin-bottom:16px;background:rgba(0,0,0,.35)}
 .shot{margin:0}
 :root:not(.js) .tabs{display:none}
@@ -155,12 +175,15 @@ main{position:relative;z-index:4}
   .has-webgl .hold{align-items:flex-end;padding:0 24px 24px}
   .card{width:340px}
   .card h2{font-size:24px}
+  .roadmap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:759px){
-  .bar-inner{gap:10px;padding:0 12px}
-  .bar .cb-site-nav{display:flex}
+  .bar-inner{gap:8px;padding:0 12px}
+  .bar .cb-site-nav{display:flex;gap:2px}
+  .bar .cb-site-nav a{padding:6px 8px;font-size:13px}
   .bar-get span{display:none}
   .has-webgl .chapter{min-height:140vh}
+  .has-webgl .workbench,.has-webgl .panel-section{min-height:auto}
   .has-webgl .hold{align-items:flex-end;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom))}
   .card{width:100%;padding:16px 18px}
   .has-webgl .card{max-height:44vh;overflow:auto}
@@ -176,8 +199,20 @@ main{position:relative;z-index:4}
   .index-count{display:block}
   .foot-inner{grid-template-columns:1fr 1fr}
   .bench{padding:16px}
+  .geist-panel{padding:16px}
+  .roadmap-grid{grid-template-columns:minmax(0,1fr)}
+  .update-row{grid-template-columns:auto 1fr 14px;gap:var(--geist-gap-quarter) 10px;padding:12px 14px}
+  .update-date{justify-self:end}
+  .update-tags{grid-column:1/-1;order:3}
+  .update-row .arrow{grid-column:3;grid-row:1}
+}
+@media (max-width:440px){
+  .bar-inner{gap:6px;padding:0 10px}
+  .brand span{display:none}
+  .bar .cb-site-nav a{padding:6px 7px;font-size:13px}
+  .seg button{padding:4px 8px;font-size:12px}
 }
 @media (prefers-reduced-motion: reduce) {
-  .bead,.seg button,.index a,.text-link,.get,.has-webgl .index{transition:opacity 140ms linear,background-color 140ms linear,color 140ms linear}
+  .bead,.seg button,.index a,.text-link,.get,.has-webgl .index,.update-row{transition:opacity 140ms linear,background-color 140ms linear,color 140ms linear}
   .bead[data-state]{animation:none}
 }
