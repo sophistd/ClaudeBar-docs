@@ -48,15 +48,15 @@ App screenshots use fixed demo data, not live network results. The menu bar pane
 
 On first run, the top of the panel tracks three steps: **Proxy / Apps / Arm**. Use **Detect Proxy** to look for a local proxy, or follow the prompt card to bind a channel in Channels. **Workbench** opens the full window.
 
-<DocFigure src="/ClaudeBar-docs/screenshots/menu-panel-firstrun-light.png" alt="First-run menu bar panel with the Proxy / Apps / Arm steps and a Detect Proxy button at the top, a prompt to connect a local proxy channel, and Workbench, Settings and Quit along the bottom." width={712} height={388} kind="screenshot" />
+<DocFigure src="/ClaudeBar-docs/screenshots/menu-panel-firstrun-light.png" alt="First-run menu bar panel with the Proxy / Apps / Arm steps and a Detect Proxy button at the top, a prompt to connect a local proxy channel, and Workbench, Settings and Quit along the bottom." width={712} height={392} kind="screenshot" />
 
-### Launchpad
+### Overview
 
-The workbench sidebar lists **Launchpad**, **Channels** and **Preflight**, with the active channel switcher and **Settings** at the bottom. **Incidents** appears only when there is an anomaly, an isolated gate or an unread incident.
+The workbench sidebar lists **Overview**, **Channels**, **Access**, and **Preflight**, with the active profile switcher, quick status dock (gate engine, entries, security shield, quota), and **Settings** at the bottom.
 
-On **Launchpad** (page title **启动台**), start with the main channel’s pass card: channel name, local listener, checks passed and admission state. Below it, **我的受控入口** (my managed entries) lists each managed desktop app or browser on its own row, where you open it.
+At the top, **Account & Egress Posture** groups four cards: Gate Engine status (region, 22/22 probes, latency), channels and guarded entries, Today Tokens, and Gate Egress counts. Below sit the 180-day activity heatmap, model/type/egress breakdown, and the three-column Usage & Guard Engine Bento (7d/30d local trend, official 5h/7d plan quota rings, guarded clients summary, and live guard capabilities including telemetry governance).
 
-<DocFigure src="/ClaudeBar-docs/screenshots/workbench-overview-light.png" alt="Launchpad with a pass card for the US-Primary main channel, marked as admitted with 22 of 22 checks, above a managed-entries list of Claude Desktop, Google Chrome, Safari, Dia and Aside, each with an open button." width={2080} height={1360} kind="screenshot" />
+<DocFigure src="/ClaudeBar-docs/screenshots/workbench-overview-light.png" alt="Overview showing Gate Armed (US, 22/22 probes), 1/2 channels and 3 guarded entries, Today Tokens, and Gate Egress counts above the Claude Activity heatmap, 180-day breakdown bar, and Usage & Guard Engine section." width={2080} height={1360} kind="screenshot" />
 
 ### Checks and repair
 

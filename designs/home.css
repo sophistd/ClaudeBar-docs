@@ -149,6 +149,13 @@ main{position:relative;z-index:4}
 .tag-chip{padding:2px var(--geist-gap-quarter);border-radius:var(--r2);background:var(--ds-gray-200);color:var(--cb-ink);font:500 12px/18px var(--font-sans);white-space:nowrap}
 .update-date{font:400 12.5px var(--font-mono);color:var(--cb-muted);font-variant-numeric:tabular-nums;text-align:right}
 .update-row .arrow{width:14px;height:14px;color:var(--cb-muted)}
+.feature-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--geist-gap-half)}
+.feature-card{display:flex;align-items:flex-start;gap:12px;padding:16px;border-radius:var(--r3);border:1px solid var(--cb-edge);background:var(--cb-inset);color:var(--cb-ink);text-decoration:none;transition:background-color var(--snap),border-color var(--snap)}
+.feature-card:hover{background:var(--ds-gray-100);border-color:var(--cb-control-edge)}
+.feature-copy{display:grid;gap:4px;min-width:0}
+.feature-title{font:500 14px/20px var(--font-sans);color:var(--cb-ink)}
+.feature-desc{font:400 13px/19px var(--font-sans);color:var(--cb-muted)}
+.feature-card .arrow{margin-inline-start:auto;flex:none;width:14px;height:14px;color:var(--cb-muted);margin-top:3px}
 .roadmap-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--geist-gap-half)}
 .roadmap-item{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:var(--r3);border:1px solid var(--cb-edge);background:var(--cb-inset);min-width:0}
 .stage-icon{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:var(--r2);background:var(--ds-gray-200);color:var(--cb-ink)}
@@ -201,6 +208,7 @@ main{position:relative;z-index:4}
   .bench{padding:16px}
   .geist-panel{padding:16px}
   .roadmap-grid{grid-template-columns:minmax(0,1fr)}
+  .feature-grid{grid-template-columns:minmax(0,1fr)}
   .update-row{grid-template-columns:auto 1fr 14px;gap:var(--geist-gap-quarter) 10px;padding:12px 14px}
   .update-date{justify-self:end}
   .update-tags{grid-column:1/-1;order:3}
@@ -213,6 +221,6 @@ main{position:relative;z-index:4}
   .seg button{padding:4px 8px;font-size:12px}
 }
 @media (prefers-reduced-motion: reduce) {
-  .bead,.seg button,.index a,.text-link,.get,.has-webgl .index,.update-row{transition:opacity 140ms linear,background-color 140ms linear,color 140ms linear}
+  .bead,.seg button,.index a,.text-link,.get,.has-webgl .index,.update-row,.feature-card{transition:opacity 140ms linear,background-color 140ms linear,color 140ms linear}
   .bead[data-state]{animation:none}
 }

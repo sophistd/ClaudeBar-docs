@@ -27,7 +27,15 @@ export const portalMark = (cls = 'mark') => `<svg class="${cls}" viewBox="0 0 18
 export const CHAPTERS = [
   ['top', '总览', 0], ['start', '起点', 1], ['session', '隔离', 2], ['env', '对齐', 3], ['leak', '封堵', 4],
   ['gate', '门禁', 5], ['layers', '分层', 6], ['summit', '下载', 7], ['workbench', '工作台', 7],
-  ['updates', '更新', 7], ['roadmap', '路线', 7],
+  ['features', '功能', 7], ['updates', '更新', 7], ['roadmap', '路线', 7],
+];
+
+// 核心功能讲解（每条直达对应公开文档；标题、摘要、图标、链接）
+const FEATURES = [
+  ['监控台与上报治理', '总览出口态势、就绪清单与同源/静默上报。', '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/>', docs('concepts/visual-guide/')],
+  ['多通道与入口隔离', '账号、端口与受控浏览器各自独立，互不串号。', '<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/>', docs('guides/multi-account-isolation/')],
+  ['额度窗与本地用量', '同步官方 5h/7d 额度并统计 7/30/180 天消耗。', '<path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 12l4-3M4 16h4"/>', docs('guides/configuration/')],
+  ['探针诊断与发前预检', '22 项探针定位漂移，发送前本地消歧降噪。', '<path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>', docs('guides/diagnostics/')],
 ];
 
 // 四阶段公开演进路线（与 src/content/docs/zh/project/roadmap.mdx 保持同一口径；符号 + 阶段名 + 状态徽标）
@@ -67,7 +75,7 @@ const gateCards = [
 
 // 当前版本工作台的截图（演示数据）
 const SHOTS = [
-  ['launchpad', '启动台', 'workbench-overview-dark.png', 'ClaudeBar 启动台：主通道 US-Primary 已放行，下方列出五个受控入口及各自通道'],
+  ['launchpad', '监控台', 'workbench-overview-dark.png', 'ClaudeBar 监控台：顶部展示门禁放行中（US 22/22）、通道与受控入口态势、用量热力图与底部使用统计 Bento'],
   ['repair', '检查与修复', 'workbench-topology-dark.png', 'ClaudeBar 检查与修复：出口、检查、同一出口与风险四项指标，左侧风险关系，右侧 22 项检查'],
   ['preflight', '发前预检', 'workbench-preflight-dark.png', 'ClaudeBar 发前预检：分阶段判定，左侧原文与改写结果，右侧风险分布'],
 ];
@@ -111,6 +119,19 @@ ${gateCards.join('\n')}
       </div>
       ${SHOTS.map(([id, , file, alt], i) => `<figure class="shot" id="shot-${id}" role="tabpanel" aria-labelledby="tab-${id}"${i ? ' hidden' : ''}><img src="../public/screenshots/${file}" width="2080" height="1360" alt="${alt}" loading="lazy" decoding="async"/></figure>`).join('')}
     </div>
+  </div>
+</section>
+<section class="chapter panel-section" id="features" data-chapter data-shot="7" aria-labelledby="features-title">
+  <div class="geist-panel cb-panel">
+    <div class="panel-head">
+      <h2 id="features-title" class="text-heading-24">核心功能</h2>
+      ${kitButton(`<span>功能图解</span>${arrow}`, { href: docs('concepts/visual-guide/'), variant: 'ghost small', className: 'cb-button' })}
+    </div>
+    <ul class="feature-grid">${FEATURES.map(([title, desc, paths, href]) => `<li><a class="feature-card" href="${href}">
+      <span class="stage-icon" aria-hidden="true">${icon(paths)}</span>
+      <span class="feature-copy"><span class="feature-title">${title}</span><span class="feature-desc">${desc}</span></span>
+      ${arrow}
+    </a></li>`).join('')}</ul>
   </div>
 </section>
 <section class="chapter panel-section" id="updates" data-chapter data-shot="7" aria-labelledby="updates-title">

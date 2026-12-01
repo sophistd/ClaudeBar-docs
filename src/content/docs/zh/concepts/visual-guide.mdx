@@ -48,15 +48,15 @@ macOS 界面和 CLI 提供操作入口；可选的系统级控制需要单独部
 
 首次使用时，面板顶部按「Proxy / Apps / Arm」（通道 / 入口 / 放行）提示进度。点右上角的 **Detect Proxy**（嗅探代理）查找本机代理，或点提示卡去 Channels 绑定一条通道。点底部 **Workbench**（工作台）进入完整界面。
 
-<DocFigure src="/ClaudeBar-docs/screenshots/menu-panel-firstrun-light.png" alt="首次使用时的菜单栏面板：顶部是 Proxy / Apps / Arm 三步进度和 Detect Proxy 按钮，中间提示先接入一条本机代理通道，底部有 Workbench、Settings 和 Quit。" width={712} height={388} kind="screenshot" lang="zh" />
+<DocFigure src="/ClaudeBar-docs/screenshots/menu-panel-firstrun-light.png" alt="首次使用时的菜单栏面板：顶部是 Proxy / Apps / Arm 三步进度和 Detect Proxy 按钮，中间提示先接入一条本机代理通道，底部有 Workbench、Settings 和 Quit。" width={712} height={392} kind="screenshot" lang="zh" />
 
-### 启动台
+### 监控台（启动台）
 
-工作台侧栏有 **Launchpad**（启动台）、**Channels**（通道）和 **Preflight**（发前预检），底部是当前通道切换和 **Settings**（偏好设置）。有异常、门禁已隔离或有未读事件时，侧栏会多出 **Incidents**（待处置）。
+工作台侧栏常驻 **Overview**（监控台）、**Channels**（通道与端口）、**Access**（入口与处置）和 **Preflight**（发前预检），底部是当前档案切换、护航引擎/入口/安全盾/额度快捷入口与 **Settings**（系统偏好）。
 
-在启动台先看主通道那张通关卡：通道名、本机监听地址、检查通过数和放行状态。再看「我的受控入口」，每个已纳管的桌面应用或浏览器各占一行，从这里打开。
+监控台顶部集中展示「账号与出口态势」四张指标卡（透明门禁放行状态、通道与受控入口数、今日 Token、门禁出口观测），中部为 180 天用量热力图与按模型/类型/出口拆分，底部三列 Bento 分别呈现 7/30 天本地会话趋势、官方 5h/7d 订阅额度窗、受控客户端列表与护航引擎能力状态（含上报治理）。
 
-<DocFigure src="/ClaudeBar-docs/screenshots/workbench-overview-light.png" alt="启动台：顶部是 US-Primary 主通道的通关卡，标为已放行、检查 22/22；下方「我的受控入口」列出 Claude Desktop、Google Chrome、Safari、Dia、Aside 五个入口，各带打开按钮。" width={2080} height={1360} kind="screenshot" lang="zh" />
+<DocFigure src="/ClaudeBar-docs/screenshots/workbench-overview-light.png" alt="监控台：顶部展示门禁放行中（US 22/22）、1/2 通道与 3 个受控入口、今日 Token 与门禁出口计数；中部为 Claude 用量热力图与 180 天拆分条，底部衔接使用统计与护航引擎区域。" width={2080} height={1360} kind="screenshot" lang="zh" />
 
 ### 检查与修复
 
