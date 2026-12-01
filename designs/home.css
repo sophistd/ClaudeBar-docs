@@ -162,8 +162,10 @@ main{position:relative;z-index:4}
 .stage-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .stage-name{font:500 14px/20px var(--font-sans);color:var(--cb-ink);white-space:nowrap}
 .roadmap-item .cb-badge{margin-inline-start:auto;font-family:var(--font-mono)}
-.tabs{display:inline-flex;margin-bottom:16px;background:rgba(0,0,0,.35)}
+.tabs{display:inline-flex;flex-wrap:wrap;margin-bottom:16px;background:rgba(0,0,0,.35)}
 .shot{margin:0}
+.diagram-shot{padding:16px;border-radius:var(--r3);border:1px solid var(--cb-edge);background:var(--cb-inset)}
+.diagram-shot img{max-width:780px;margin:0 auto;box-shadow:none}
 :root:not(.js) .tabs{display:none}
 :root:not(.js) .shot[hidden]{display:block;margin-top:16px}
 .shot img{display:block;width:100%;height:auto;border-radius:var(--r3);box-shadow:0 0 0 1px var(--hair),10px 18px 40px -16px rgba(0,0,0,.9)}

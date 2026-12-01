@@ -9,7 +9,7 @@
 <title>ClaudeBar · 出口不对，就不出发</title><link rel="canonical" href="https://sophistd.github.io/ClaudeBar-docs/"/>
 <link rel="icon" href="../public/favicon.svg" type="image/svg+xml"/>
 <link rel="preload" href="../public/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="../public/styles/geist.css"/><link rel="stylesheet" href="../public/styles/ui-kit.css"/><style data-tokens>:root{--s-idle:#2a2a2c;--s-reached:#3a3a3d;--s-check:#f2f1ec;--s-pass:#c9e27a;--s-mitigated:#e8b45c;--r1:2px;--r2:3px;--r3:4px;--r4:6px;--spring:linear(0, .114, .319, .514, .669, .781, .859, .91, .944, .965, .979, .987, .992, .995, .997, .998, 1);--snap:240ms var(--spring);--glide:320ms var(--spring);--settle:480ms var(--spring);--fade:140ms;}</style><link rel="stylesheet" href="home.css?v=v0.6.6"/><script>document.documentElement.classList.add('js')</script><script type="module" src="assets/home.bundle.js?v=v0.6.6"></script></head>
+<link rel="stylesheet" href="../public/styles/geist.css"/><link rel="stylesheet" href="../public/styles/ui-kit.css"/><style data-tokens>:root{--s-idle:#2a2a2c;--s-reached:#3a3a3d;--s-check:#f2f1ec;--s-pass:#c9e27a;--s-mitigated:#e8b45c;--r1:2px;--r2:3px;--r3:4px;--r4:6px;--spring:linear(0, .114, .319, .514, .669, .781, .859, .91, .944, .965, .979, .987, .992, .995, .997, .998, 1);--snap:240ms var(--spring);--glide:320ms var(--spring);--settle:480ms var(--spring);--fade:140ms;}</style><link rel="stylesheet" href="home.css?v=v0.6.6-2"/><script>document.documentElement.classList.add('js')</script><script type="module" src="assets/home.bundle.js"></script></head>
 <body class="home"><a class="skip" href="#main">跳至正文</a>
 <canvas class="stage" data-stage aria-hidden="true"></canvas>
 <div class="overlay" data-overlay aria-hidden="true">
@@ -32,7 +32,7 @@
   <div class="seg glass mode" role="group" aria-label="视图" data-mode-switch><button type="button" data-mode="2d" aria-pressed="false" aria-label="2D 平面视图" disabled>2D</button><button type="button" data-mode="3d" aria-pressed="true" aria-label="3D 立体视图" disabled>3D</button></div>
   <a class="cb-button bar-get small" href="https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.6.6/ClaudeBar-0.6.6.dmg" aria-label="下载 ClaudeBar v0.6.6"><svg class="icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.5v8m-3.5-3.5L8 10.5 11.5 7M3 13.5h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span>下载</span></a>
 </div></header>
-<nav class="index" aria-label="章节" data-index><ol><li><a href="#top" data-chapter-link><em>01</em><span>总览</span></a></li><li><a href="#start" data-chapter-link><em>02</em><span>起点</span></a></li><li><a href="#session" data-chapter-link><em>03</em><span>隔离</span></a></li><li><a href="#env" data-chapter-link><em>04</em><span>对齐</span></a></li><li><a href="#leak" data-chapter-link><em>05</em><span>封堵</span></a></li><li><a href="#gate" data-chapter-link><em>06</em><span>门禁</span></a></li><li><a href="#layers" data-chapter-link><em>07</em><span>分层</span></a></li><li><a href="#summit" data-chapter-link><em>08</em><span>下载</span></a></li><li><a href="#workbench" data-chapter-link><em>09</em><span>工作台</span></a></li><li><a href="#features" data-chapter-link><em>10</em><span>功能</span></a></li><li><a href="#updates" data-chapter-link><em>11</em><span>更新</span></a></li><li><a href="#roadmap" data-chapter-link><em>12</em><span>路线</span></a></li></ol><p class="index-count" aria-hidden="true"><b data-count>01</b> / 12</p></nav>
+<nav class="index" aria-label="章节" data-index><ol><li><a href="#top" data-chapter-link><em>01</em><span>总览</span></a></li><li><a href="#start" data-chapter-link><em>02</em><span>起点</span></a></li><li><a href="#session" data-chapter-link><em>03</em><span>隔离</span></a></li><li><a href="#env" data-chapter-link><em>04</em><span>对齐</span></a></li><li><a href="#leak" data-chapter-link><em>05</em><span>封堵</span></a></li><li><a href="#gate" data-chapter-link><em>06</em><span>门禁</span></a></li><li><a href="#layers" data-chapter-link><em>07</em><span>分层</span></a></li><li><a href="#summit" data-chapter-link><em>08</em><span>下载</span></a></li><li><a href="#workbench" data-chapter-link><em>09</em><span>工作台</span></a></li><li><a href="#concepts" data-chapter-link><em>10</em><span>概念</span></a></li><li><a href="#architecture" data-chapter-link><em>11</em><span>架构</span></a></li><li><a href="#updates" data-chapter-link><em>12</em><span>更新</span></a></li><li><a href="#roadmap" data-chapter-link><em>13</em><span>路线</span></a></li></ol><p class="index-count" aria-hidden="true"><b data-count>01</b> / 13</p></nav>
 <main id="main"><section class="chapter hero" id="top" data-chapter data-shot="0" aria-labelledby="top-title">
   <div class="hold"><div class="hero-copy">
     <h1 id="top-title">出口不对，<br/>就不出发。</h1>
@@ -100,35 +100,49 @@
     <h2 id="workbench-title">状态在菜单栏，细节在工作台。</h2>
     <div class="device" data-gallery>
       <div class="seg tabs" role="tablist" aria-label="工作台界面">
-        <button type="button" role="tab" id="tab-launchpad" aria-controls="shot-launchpad" aria-selected="true" tabindex="0">监控台</button><button type="button" role="tab" id="tab-repair" aria-controls="shot-repair" aria-selected="false" tabindex="-1">检查与修复</button><button type="button" role="tab" id="tab-preflight" aria-controls="shot-preflight" aria-selected="false" tabindex="-1">发前预检</button>
+        <button type="button" role="tab" id="tab-launchpad" aria-controls="shot-launchpad" aria-selected="true" tabindex="0">监控台</button><button type="button" role="tab" id="tab-repair" aria-controls="shot-repair" aria-selected="false" tabindex="-1">检查与修复</button><button type="button" role="tab" id="tab-preflight" aria-controls="shot-preflight" aria-selected="false" tabindex="-1">发前预检</button><button type="button" role="tab" id="tab-ledger" aria-controls="shot-ledger" aria-selected="false" tabindex="-1">出口记录</button><button type="button" role="tab" id="tab-settings" aria-controls="shot-settings" aria-selected="false" tabindex="-1">隔离与偏好</button>
       </div>
-      <figure class="shot" id="shot-launchpad" role="tabpanel" aria-labelledby="tab-launchpad"><img src="../public/screenshots/workbench-overview-dark.png" width="2080" height="1360" alt="ClaudeBar 监控台：顶部展示门禁放行中（US 22/22）、通道与受控入口态势、用量热力图与底部使用统计 Bento" loading="lazy" decoding="async"/></figure><figure class="shot" id="shot-repair" role="tabpanel" aria-labelledby="tab-repair" hidden><img src="../public/screenshots/workbench-topology-dark.png" width="2080" height="1360" alt="ClaudeBar 检查与修复：出口、检查、同一出口与风险四项指标，左侧风险关系，右侧 22 项检查" loading="lazy" decoding="async"/></figure><figure class="shot" id="shot-preflight" role="tabpanel" aria-labelledby="tab-preflight" hidden><img src="../public/screenshots/workbench-preflight-dark.png" width="2080" height="1360" alt="ClaudeBar 发前预检：分阶段判定，左侧原文与改写结果，右侧风险分布" loading="lazy" decoding="async"/></figure>
+      <figure class="shot" id="shot-launchpad" role="tabpanel" aria-labelledby="tab-launchpad"><img src="../public/screenshots/workbench-overview-dark.png" width="2080" height="1360" alt="ClaudeBar 监控台：顶部展示门禁放行中（US 22/22）、通道与受控入口态势、用量热力图与底部使用统计 Bento" loading="lazy" decoding="async"/></figure><figure class="shot" id="shot-repair" role="tabpanel" aria-labelledby="tab-repair" hidden><img src="../public/screenshots/workbench-topology-dark.png" width="2080" height="1360" alt="ClaudeBar 检查与修复：出口、检查、同一出口与风险四项指标，左侧风险关系，右侧 22 项检查" loading="lazy" decoding="async"/></figure><figure class="shot" id="shot-preflight" role="tabpanel" aria-labelledby="tab-preflight" hidden><img src="../public/screenshots/workbench-preflight-dark.png" width="2080" height="1360" alt="ClaudeBar 发前预检：分阶段判定，左侧原文与改写结果，右侧风险分布" loading="lazy" decoding="async"/></figure><figure class="shot" id="shot-ledger" role="tabpanel" aria-labelledby="tab-ledger" hidden><img src="../public/screenshots/workbench-ledger-dark.png" width="2080" height="1360" alt="ClaudeBar 出口记录：近 6 小时与 30 天出口 IP 掩码、住宅线路 ASN 与线路波动日志" loading="lazy" decoding="async"/></figure><figure class="shot" id="shot-settings" role="tabpanel" aria-labelledby="tab-settings" hidden><img src="../public/screenshots/workbench-settings-dark.png" width="2080" height="1360" alt="ClaudeBar 系统偏好：独立配置空间、独立 Desktop 数据、宽限期冻结与机房 ASN 拦截开关" loading="lazy" decoding="async"/></figure>
     </div>
   </div>
 </section>
-<section class="chapter panel-section" id="features" data-chapter data-shot="7" aria-labelledby="features-title">
+<section class="chapter panel-section" id="concepts" data-chapter data-shot="7" aria-labelledby="concepts-title">
   <div class="geist-panel cb-panel">
     <div class="panel-head">
-      <h2 id="features-title" class="text-heading-24">核心功能</h2>
-      <a class="cb-button ghost small" href="/ClaudeBar-docs/zh/concepts/visual-guide/" ><span>功能图解</span><svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+      <h2 id="concepts-title" class="text-heading-24">对象与概念框架</h2>
+      <a class="cb-button ghost small" href="/ClaudeBar-docs/zh/concepts/architecture/" ><span>概念总览</span><svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
     </div>
-    <ul class="feature-grid"><li><a class="feature-card" href="/ClaudeBar-docs/zh/concepts/visual-guide/">
-      <span class="stage-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg></span>
-      <span class="feature-copy"><span class="feature-title">监控台与上报治理</span><span class="feature-desc">总览出口态势、就绪清单与同源/静默上报。</span></span>
-      <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-    </a></li><li><a class="feature-card" href="/ClaudeBar-docs/zh/guides/multi-account-isolation/">
+    <ul class="feature-grid"><li><a class="feature-card" href="/ClaudeBar-docs/zh/guides/multi-account-isolation/">
       <span class="stage-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/></svg></span>
-      <span class="feature-copy"><span class="feature-title">多通道与入口隔离</span><span class="feature-desc">账号、端口与受控浏览器各自独立，互不串号。</span></span>
+      <span class="feature-copy"><span class="feature-title">档案 · 通道 · 入口</span><span class="feature-desc">账号档案绑定独立回环端口与受控应用。</span></span>
       <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
-    </a></li><li><a class="feature-card" href="/ClaudeBar-docs/zh/guides/configuration/">
-      <span class="stage-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 12l4-3M4 16h4"/></svg></span>
-      <span class="feature-copy"><span class="feature-title">额度窗与本地用量</span><span class="feature-desc">同步官方 5h/7d 额度并统计 7/30/180 天消耗。</span></span>
+    </a></li><li><a class="feature-card" href="/ClaudeBar-docs/zh/reference/states/">
+      <span class="stage-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+      <span class="feature-copy"><span class="feature-title">门禁状态机</span><span class="feature-desc">放行、宽限、熔断与待核四态单向受控。</span></span>
       <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
     </a></li><li><a class="feature-card" href="/ClaudeBar-docs/zh/guides/diagnostics/">
-      <span class="stage-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
-      <span class="feature-copy"><span class="feature-title">探针诊断与发前预检</span><span class="feature-desc">22 项探针定位漂移，发送前本地消歧降噪。</span></span>
+      <span class="stage-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></span>
+      <span class="feature-copy"><span class="feature-title">22 探针 · 17 超边</span><span class="feature-desc">按五层诊断出口、会话、DNS 与指纹碰撞。</span></span>
+      <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
+    </a></li><li><a class="feature-card" href="/ClaudeBar-docs/zh/guides/configuration/">
+      <span class="stage-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/></svg></span>
+      <span class="feature-copy"><span class="feature-title">上报治理 · 额度窗</span><span class="feature-desc">同源或静默上报，同步 5h/7d 与本地用量。</span></span>
       <svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg>
     </a></li></ul>
+  </div>
+</section>
+<section class="chapter panel-section" id="architecture" data-chapter data-shot="7" aria-labelledby="architecture-title">
+  <div class="geist-panel cb-panel">
+    <div class="panel-head">
+      <h2 id="architecture-title" class="text-heading-24">架构与流程解析</h2>
+      <a class="cb-button ghost small" href="/ClaudeBar-docs/zh/concepts/visual-guide/" ><span>图解导读</span><svg class="arrow" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg></a>
+    </div>
+    <div class="diagram-gallery" data-gallery>
+      <div class="seg tabs" role="tablist" aria-label="架构与流程解析">
+        <button type="button" role="tab" id="tab-diag-arch" aria-controls="diag-arch" aria-selected="true" tabindex="0">分层架构</button><button type="button" role="tab" id="tab-diag-routes" aria-controls="diag-routes" aria-selected="false" tabindex="-1">流量与路由</button><button type="button" role="tab" id="tab-diag-recovery" aria-controls="diag-recovery" aria-selected="false" tabindex="-1">五步闭环自愈</button>
+      </div>
+      <figure class="shot diagram-shot" id="diag-arch" role="tabpanel" aria-labelledby="tab-diag-arch"><img src="../public/diagrams/architecture-zh.svg" width="780" height="348" alt="ClaudeBar 三层协作架构：档案配置驱动探测核验，核验基线控制本地回环门禁与受控应用" loading="lazy" decoding="async"/></figure><figure class="shot diagram-shot" id="diag-routes" role="tabpanel" aria-labelledby="tab-diag-routes" hidden><img src="../public/diagrams/routes-zh.svg" width="780" height="326" alt="受控客户端流量经本地回环端口与核验基线转发至指定上游代理，未过核验时拦截" loading="lazy" decoding="async"/></figure><figure class="shot diagram-shot" id="diag-recovery" role="tabpanel" aria-labelledby="tab-diag-recovery" hidden><img src="../public/diagrams/recovery-zh.svg" width="780" height="330" alt="出口漂移检测、宽限期冻结、探针溯因、可逆修复与复验放行的五步闭环流程" loading="lazy" decoding="async"/></figure>
+    </div>
   </div>
 </section>
 <section class="chapter panel-section" id="updates" data-chapter data-shot="7" aria-labelledby="updates-title">

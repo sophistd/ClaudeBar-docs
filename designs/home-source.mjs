@@ -27,15 +27,22 @@ export const portalMark = (cls = 'mark') => `<svg class="${cls}" width="18" heig
 export const CHAPTERS = [
   ['top', '总览', 0], ['start', '起点', 1], ['session', '隔离', 2], ['env', '对齐', 3], ['leak', '封堵', 4],
   ['gate', '门禁', 5], ['layers', '分层', 6], ['summit', '下载', 7], ['workbench', '工作台', 7],
-  ['features', '功能', 7], ['updates', '更新', 7], ['roadmap', '路线', 7],
+  ['concepts', '概念', 7], ['architecture', '架构', 7], ['updates', '更新', 7], ['roadmap', '路线', 7],
 ];
 
-// 核心功能讲解（每条直达对应公开文档；标题、摘要、图标、链接）
-const FEATURES = [
-  ['监控台与上报治理', '总览出口态势、就绪清单与同源/静默上报。', '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/>', docs('concepts/visual-guide/')],
-  ['多通道与入口隔离', '账号、端口与受控浏览器各自独立，互不串号。', '<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/>', docs('guides/multi-account-isolation/')],
-  ['额度窗与本地用量', '同步官方 5h/7d 额度并统计 7/30/180 天消耗。', '<path d="M12 20a8 8 0 1 0-8-8"/><path d="M12 12l4-3M4 16h4"/>', docs('guides/configuration/')],
-  ['探针诊断与发前预检', '22 项探针定位漂移，发送前本地消歧降噪。', '<path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>', docs('guides/diagnostics/')],
+// 对象与概念框架（每条直达对应公开文档；标题、摘要、图标、链接）
+const CONCEPTS = [
+  ['档案 · 通道 · 入口', '账号档案绑定独立回环端口与受控应用。', '<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/>', docs('guides/multi-account-isolation/')],
+  ['门禁状态机', '放行、宽限、熔断与待核四态单向受控。', '<path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>', docs('reference/states/')],
+  ['22 探针 · 17 超边', '按五层诊断出口、会话、DNS 与指纹碰撞。', '<circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/>', docs('guides/diagnostics/')],
+  ['上报治理 · 额度窗', '同源或静默上报，同步 5h/7d 与本地用量。', '<rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 20h8M12 18v2"/>', docs('guides/configuration/')],
+];
+
+// 架构与流程矢量图解（复用 public/diagrams 授权机制图）
+const DIAGRAMS = [
+  ['arch', '分层架构', 'architecture-zh.svg', 780, 348, 'ClaudeBar 三层协作架构：档案配置驱动探测核验，核验基线控制本地回环门禁与受控应用'],
+  ['routes', '流量与路由', 'routes-zh.svg', 780, 326, '受控客户端流量经本地回环端口与核验基线转发至指定上游代理，未过核验时拦截'],
+  ['recovery', '五步闭环自愈', 'recovery-zh.svg', 780, 330, '出口漂移检测、宽限期冻结、探针溯因、可逆修复与复验放行的五步闭环流程'],
 ];
 
 // 四阶段公开演进路线（与 src/content/docs/zh/project/roadmap.mdx 保持同一口径；符号 + 阶段名 + 状态徽标）
@@ -78,6 +85,8 @@ const SHOTS = [
   ['launchpad', '监控台', 'workbench-overview-dark.png', 'ClaudeBar 监控台：顶部展示门禁放行中（US 22/22）、通道与受控入口态势、用量热力图与底部使用统计 Bento'],
   ['repair', '检查与修复', 'workbench-topology-dark.png', 'ClaudeBar 检查与修复：出口、检查、同一出口与风险四项指标，左侧风险关系，右侧 22 项检查'],
   ['preflight', '发前预检', 'workbench-preflight-dark.png', 'ClaudeBar 发前预检：分阶段判定，左侧原文与改写结果，右侧风险分布'],
+  ['ledger', '出口记录', 'workbench-ledger-dark.png', 'ClaudeBar 出口记录：近 6 小时与 30 天出口 IP 掩码、住宅线路 ASN 与线路波动日志'],
+  ['settings', '隔离与偏好', 'workbench-settings-dark.png', 'ClaudeBar 系统偏好：独立配置空间、独立 Desktop 数据、宽限期冻结与机房 ASN 拦截开关'],
 ];
 
 const FOOTER_COLUMNS = [
@@ -121,17 +130,31 @@ ${gateCards.join('\n')}
     </div>
   </div>
 </section>
-<section class="chapter panel-section" id="features" data-chapter data-shot="7" aria-labelledby="features-title">
+<section class="chapter panel-section" id="concepts" data-chapter data-shot="7" aria-labelledby="concepts-title">
   <div class="geist-panel cb-panel">
     <div class="panel-head">
-      <h2 id="features-title" class="text-heading-24">核心功能</h2>
-      ${kitButton(`<span>功能图解</span>${arrow}`, { href: docs('concepts/visual-guide/'), variant: 'ghost small', className: 'cb-button' })}
+      <h2 id="concepts-title" class="text-heading-24">对象与概念框架</h2>
+      ${kitButton(`<span>概念总览</span>${arrow}`, { href: docs('concepts/architecture/'), variant: 'ghost small', className: 'cb-button' })}
     </div>
-    <ul class="feature-grid">${FEATURES.map(([title, desc, paths, href]) => `<li><a class="feature-card" href="${href}">
+    <ul class="feature-grid">${CONCEPTS.map(([title, desc, paths, href]) => `<li><a class="feature-card" href="${href}">
       <span class="stage-icon" aria-hidden="true">${icon(paths)}</span>
       <span class="feature-copy"><span class="feature-title">${title}</span><span class="feature-desc">${desc}</span></span>
       ${arrow}
     </a></li>`).join('')}</ul>
+  </div>
+</section>
+<section class="chapter panel-section" id="architecture" data-chapter data-shot="7" aria-labelledby="architecture-title">
+  <div class="geist-panel cb-panel">
+    <div class="panel-head">
+      <h2 id="architecture-title" class="text-heading-24">架构与流程解析</h2>
+      ${kitButton(`<span>图解导读</span>${arrow}`, { href: docs('concepts/visual-guide/'), variant: 'ghost small', className: 'cb-button' })}
+    </div>
+    <div class="diagram-gallery" data-gallery>
+      <div class="seg tabs" role="tablist" aria-label="架构与流程解析">
+        ${DIAGRAMS.map(([id, label], i) => `<button type="button" role="tab" id="tab-diag-${id}" aria-controls="diag-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${label}</button>`).join('')}
+      </div>
+      ${DIAGRAMS.map(([id, , file, w, h, alt], i) => `<figure class="shot diagram-shot" id="diag-${id}" role="tabpanel" aria-labelledby="tab-diag-${id}"${i ? ' hidden' : ''}><img src="../public/diagrams/${file}" width="${w}" height="${h}" alt="${alt}" loading="lazy" decoding="async"/></figure>`).join('')}
+    </div>
   </div>
 </section>
 <section class="chapter panel-section" id="updates" data-chapter data-shot="7" aria-labelledby="updates-title">
@@ -181,7 +204,7 @@ export function renderHome() {
 <title>ClaudeBar · 出口不对，就不出发</title><link rel="canonical" href="https://sophistd.github.io/ClaudeBar-docs/"/>
 <link rel="icon" href="../public/favicon.svg" type="image/svg+xml"/>
 <link rel="preload" href="../public/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin/>
-<link rel="stylesheet" href="../public/styles/geist.css"/><link rel="stylesheet" href="../public/styles/ui-kit.css"/><style data-tokens>${trailCss()}</style><link rel="stylesheet" href="home.css?v=${esc(RELEASE.version)}"/><script>document.documentElement.classList.add('js')</script><script type="module" src="assets/home.bundle.js?v=${esc(RELEASE.version)}"></script></head>
+<link rel="stylesheet" href="../public/styles/geist.css"/><link rel="stylesheet" href="../public/styles/ui-kit.css"/><style data-tokens>${trailCss()}</style><link rel="stylesheet" href="home.css?v=${esc(RELEASE.version)}-2"/><script>document.documentElement.classList.add('js')</script><script type="module" src="assets/home.bundle.js"></script></head>
 <body class="home"><a class="skip" href="#main">跳至正文</a>
 <canvas class="stage" data-stage aria-hidden="true"></canvas>
 ${overlay()}
