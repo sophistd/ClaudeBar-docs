@@ -49,7 +49,7 @@ const DIAGRAMS = [
 const ROADMAP = [
   ['事前分舱', 'v0.6.0', true, '<rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/>'],
   ['事中自愈', 'v0.6.4', true, '<path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v5h-5"/>'],
-  ['会话重铸', 'v0.6.5', true, '<path d="M7 7h11l-3-3M17 17H6l3 3"/>'],
+  ['会话重铸', 'v0.6.7', true, '<path d="M7 7h11l-3-3M17 17H6l3 3"/>'],
   ['特权证成', '规划中', false, '<path d="M12 3l7 3v5c0 4.5-3 7.8-7 10-4-2.2-7-5.5-7-10V6l7-3z"/>'],
 ];
 

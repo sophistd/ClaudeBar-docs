@@ -57,6 +57,7 @@ swift run claudebar-cli --help
 | `export-bundle` | 输出 ZIP 路径 | 执行实时检查，生成脱敏后的诊断包 |
 | `lint-prompt` | `--text`、`--stdin`、`--rewrite`、`--json`、`--claude-hook` | 检查输入文本。已配置的云端处理环节可能把文本发给模型服务商 |
 | `prompt-hook` | `install`、`uninstall`、`status`、`--global` | 查看或修改 Claude Code 的钩子配置 |
+| `session-remint` | `list`、`apply`、`self-test`（支持 `--source`、`--shadow`、`--vault`、`--profile`、`--id`、`--dry-run`、`--json`） | 零网络只读扫描本地或归档保险箱会话，校验或执行 6 刀脱敏重铸迁入 |
 
 ## 离线试一次解析
 

@@ -1,5 +1,16 @@
 [
   {
+    "tag_name": "v0.6.7",
+    "name": "ClaudeBar 0.6.7",
+    "body": "新增零网络三模态持续静默归档（Desktop Code、Desktop Cowork 与受控浏览器 Web Chat IndexedDB 快照解析，含单调并集防驱逐索引与盲区探针）、账号生命周期被动 403/KYC 留观守卫与 30 天墓碑账本、工作台「入口与处置」三子页线性收敛（应用 · 处置 · 归档与迁移），并完成全链路 P0/P1 韧性加固（用量探测严格 Fail-Closed、1 MiB 滑动窗口流式脱敏与二进制毒词隔离、重铸两阶段崩溃重放日志、Touch ID 45s 超时防挂死与 CLI 严格参数校验）。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.6.7",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.6.7/ClaudeBar-0.6.7.dmg",
+    "sha256": "956fdff9f3e10d19d3f1f131d4345422ba240aff0afed2e780e25fc78bdb8cce",
+    "published_at": "2026-12-03T10:00:00Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
     "tag_name": "v0.6.6",
     "name": "ClaudeBar 0.6.6",
     "body": "完成全工作台双语本地化与 Geist 监控台、统一上报治理就绪判定（推荐的同源上报在门禁放行后自动绿勾）、区分 Keychain 授权读取与缺失 OAuth 凭据并支持手动刷新授权同步 5h/7d 额度，重构底部三列使用统计 Bento 与受控客户端卡片，新增三级发版卫生门禁。",
