@@ -58,6 +58,7 @@ swift run claudebar-cli --help
 | `lint-prompt` | `--text`、`--stdin`、`--rewrite`、`--json`、`--claude-hook` | 检查输入文本。已配置的云端处理环节可能把文本发给模型服务商 |
 | `prompt-hook` | `install`、`uninstall`、`status`、`--global` | 查看或修改 Claude Code 的钩子配置 |
 | `session-remint` | `list`、`apply`、`self-test`（支持 `--source`、`--shadow`、`--vault`、`--profile`、`--id`、`--dry-run`、`--json`） | 零网络只读扫描本地或归档保险箱会话，校验或执行 6 刀脱敏重铸迁入 |
+| `vault` | `verify`、`restore`、`safety-check`（支持 `--passphrase-stdin`、`--data-dir`、`--exit-ip`、`--unlock`、`--json`） | 流式校验或原子恢复全量加密备份包，并在上线前执行五项安全检查与解锁 |
 
 ## 离线试一次解析
 

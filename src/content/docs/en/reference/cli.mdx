@@ -55,6 +55,7 @@ swift run claudebar-cli --help
 | `lint-prompt` | `--text`, `--stdin`, `--rewrite`, `--json`, `--claude-hook` | Inspect supplied text; configured cloud stages may send text to a model provider |
 | `prompt-hook` | `install`, `uninstall`, `status`, `--global` | Inspect or modify Claude Code hook configuration |
 | `session-remint` | `list`, `apply`, `self-test` (`--source`, `--shadow`, `--vault`, `--profile`, `--id`, `--dry-run`, `--json`) | Zero-network read-only discovery of host or archive vault sessions and sanitized 6-knife re-mint migration |
+| `vault` | `verify`, `restore`, `safety-check` (`--passphrase-stdin`, `--data-dir`, `--exit-ip`, `--unlock`, `--json`) | Verify or atomically restore streaming encrypted full backups and run the 5-check pre-online safety gate |
 
 `--help` is handled at the top level. Do not assume every subcommand implements a harmless `--help` flag. Advanced model configuration options are not a stable general configuration API; inspect the current source before using them.
 

@@ -1,5 +1,27 @@
 [
   {
+    "tag_name": "v0.7.0",
+    "name": "ClaudeBar 0.7.0",
+    "body": "升级五栏工作台与对称通道拓扑（监控台 · 账号与净室 · 通道与海关 · 受控客户端 · 发前预检），新增历史对话自动归档的 Apple 原生位置选单、单账号空间上限与无限制档位、八成空间提醒及时间机器排除选项，支持导出流式分块全量加密备份包并在恢复后执行五项上线安全检查，同时拦截会丢失本机系统扩展描述文件的降级自更新。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.7.0",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.7.0/ClaudeBar-0.7.0.dmg",
+    "sha256": "1eddb228623013807becf76c6a0fef53c409d2c1cf5a459cc95b60f559861816",
+    "published_at": "2026-12-09T12:18:00Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
+    "tag_name": "v0.6.8",
+    "name": "ClaudeBar 0.6.8",
+    "body": "统一 Tailscale 内网绕过单一真相源（覆盖 100.64.0.0/10、fd7a:115c:a1e0::/48、::ffff:100.64.0.0/106 与 *.ts.net），全栈对齐 SysExt 透明代理、Mihomo 外科清退（收紧回环不误放 0.0.0.0/::）及 Chromium / Gecko / Claude Desktop 受管沙箱绕过清单，并在设置页 R12 防火墙预览中明确标注与 Tailscale STUN 的兼容提示。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.6.8",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.6.8/ClaudeBar-0.6.8.dmg",
+    "sha256": "3a9a22be77217042ddbaf0e948a6dd28d188adee449bbb039ed89b3506f2cdd5",
+    "published_at": "2026-12-04T07:57:00Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
     "tag_name": "v0.6.7",
     "name": "ClaudeBar 0.6.7",
     "body": "新增零网络三模态持续静默归档（Desktop Code、Desktop Cowork 与受控浏览器 Web Chat IndexedDB 快照解析，含单调并集防驱逐索引与盲区探针）、账号生命周期被动 403/KYC 留观守卫与 30 天墓碑账本、工作台「入口与处置」三子页线性收敛（应用 · 处置 · 归档与迁移），并完成全链路 P0/P1 韧性加固（用量探测严格 Fail-Closed、1 MiB 滑动窗口流式脱敏与二进制毒词隔离、重铸两阶段崩溃重放日志、Touch ID 45s 超时防挂死与 CLI 严格参数校验）。",

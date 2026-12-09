@@ -20,6 +20,9 @@ const latest = published[0];
 if (!latest) throw new Error('releases.json 缺少可用的正式版条目（tag_name / html_url / dmg_url / sha256）');
 
 const TAG_RULES = [
+  [/全量加密备份|加密灾备|上线安全检查/, '全量加密备份'],
+  [/五栏工作台|对称通道拓扑/, '五栏工作台'],
+  [/Tailscale/, 'Tailscale 兼容'],
   [/静默归档|Shadow Archive|三模态/, '静默归档'],
   [/生命周期|墓碑账本|KYC/, '生命周期治理'],
   [/离线商业授权|Ed25519|激活码/, '离线授权'],
