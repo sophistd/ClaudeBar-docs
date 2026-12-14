@@ -1,5 +1,27 @@
 [
   {
+    "tag_name": "v0.7.3",
+    "name": "ClaudeBar 0.7.3",
+    "body": "基于 Claude 三端（Android v1.261210.19 / iOS / Mac CLI v2.1.346）风控实证升级跨端隔离：新增零隐私跨端手机设备永久硬件墓碑（豁免 30/180 天冷却衰减，备份导入与恢复后安全巡检完整继承）；新增主应用与 CLI 同构的第 18 条风险超边 H18（手机硬件连坐）与确认豁免即时消音；加固 P17 与 SysExt 对 api3.siftscience.com 直连及父域通配 NO_PROXY 防豁免同源收口；在防护收据与中英文多账号隔离指南同步「桌面 CLI 主力优先、移动端物理隔离及注册/登录/付费三高敏时刻」防污染规程。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.7.3",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.7.3/ClaudeBar-0.7.3.dmg",
+    "sha256": "c880bb9e27b4132bafa0f26e6469ac8849a979576e12e213d58aaf037f937d9d",
+    "published_at": "2026-12-14T12:19:00Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
+    "tag_name": "v0.7.2",
+    "name": "ClaudeBar 0.7.2",
+    "body": "修复系统直连模式（directSystemNetwork）被本机常驻防直连断路器（com.apple/251.ClaudeBarKillSwitch）拦截却误报「代理连不上」的根因，新增无特权 status.json 冲突检测与一键「关闭断路器并重测」闭环；重构通道列表、通道详情与态势仪表 HCI（明确风险分方向、修复计数误标、统一主行动与去黑话）；在通道与端口页内联「受控应用 → 门禁通道 → 实际出口」分流拓扑泳道与快捷改绑入口。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.7.2",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.7.2/ClaudeBar-0.7.2.dmg",
+    "sha256": "0c5dbcaabc4970a8612eb987363a801c0be31c12df3c8fedb7330af5f4fc8b52",
+    "published_at": "2026-12-14T11:51:00Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
     "tag_name": "v0.7.0",
     "name": "ClaudeBar 0.7.0",
     "body": "升级五栏工作台与对称通道拓扑（监控台 · 账号与净室 · 通道与海关 · 受控客户端 · 发前预检），新增历史对话自动归档的 Apple 原生位置选单、单账号空间上限与无限制档位、八成空间提醒及时间机器排除选项，支持导出流式分块全量加密备份包并在恢复后执行五项上线安全检查，同时拦截会丢失本机系统扩展描述文件的降级自更新。",

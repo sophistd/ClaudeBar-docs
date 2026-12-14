@@ -34,10 +34,11 @@ The most reliable way to use ClaudeBar well is to draw a sharp line between what
 
 If you operate more than one Claude account, do not confuse a separate browser profile with a separate device. Choose the highest tier your workflow allows:
 
-1. **One machine, one account (zero physical sharing)**
+1. **One machine, one account — and keep primary desktop workflows physically separate from experimental mobile phones**
    - The cleanest boundary. Hardware, graphics stack, system fonts, local storage, and network state never intersect.
-2. **Prefer isolated CLI for day-to-day work**
-   - For coding and routine sessions, run Claude Code CLI through a managed profile with `CLAUDE_CONFIG_DIR` isolation enabled. CLI traffic avoids the Web browser Sift `s.js` fingerprinting surface while keeping each profile's `~/.claude.json` `userID` and state directory separate, audited read-only by `P19`.
+   - **Never sign a primary account into an iPhone or Android phone that previously held a banned account or shares multiple accounts**: native mobile apps bind hardware-grade identifiers that outlive a single install (iOS Keychain Sift `initial_device_ifv` and Apple `DeviceCheck` 2-bit state that survives factory reset; Android's 347-API encrypted bytecode collector, `StrongBox` hardware certificate chain, Play Integrity, and DBSC session binding). Reinstalling the mobile app does not sever that link and can taint an otherwise clean Mac setup from outside.
+2. **Prefer isolated Mac CLI for day-to-day primary development**
+   - For coding and routine sessions, run Claude Code CLI through a managed profile with `CLAUDE_CONFIG_DIR` isolation enabled. Static audits (through `v2.1.346`) confirm the desktop CLI surface is orders of magnitude lighter than native mobile apps or Web: no Sift beacon, no hardware attestation chain, and no routing-table or GPU shader scan, while each profile keeps its own `~/.claude.json` `userID` audited read-only by `P19`.
 3. **If you must run multiple Web accounts on one Mac: one browser engine per account**
    - Assign each Web account to a **different browser engine family**: for example, Chromium (Chrome, Edge, Brave, or Aside) for one account, Gecko (Firefox or Zen) for another, and system WebKit (Safari) if needed.
    - Crossing engine boundaries separates the rendering pipeline, WebGL/Canvas output, font enumeration, and runtime traits that stay identical within one browser family.
@@ -60,7 +61,11 @@ Across multiple profiles or `--user-data-dir` sandboxes of the same Chromium eng
 Both omissions are deliberate engineering choices:
 
 - **No UA, Canvas, or WebGL JS spoofing**: Sift includes anti-tamper and environment-consistency checks. Injecting scripts that add fake Canvas noise or spoof navigator fields often creates detectable inconsistencies that look worse than an unmodified browser. Reduce browser fingerprint overlap by moving up the isolation ladder (separate hardware, isolated CLI, or cross-engine browsers), not by installing spoofing extensions.
-- **No blocking of `s-cdn.anthropic.com`**: `claude.ai` sends risk beacons through `s-cdn.anthropic.com` (CNAME to Sift). Blocking it with a firewall or ad blocker can trigger missing-beacon or decoy anomalies. Instead, ClaudeBar routes it through the **same verified managed exit** as the main session (same-origin egress alignment), while optional `officialPrivacyFlags` mode only blocks configured third-party telemetry hosts such as Sentry, Datadog, and Segment.
+- **No blocking of `s-cdn.anthropic.com` / `api3.siftscience.com`, and no forced disabling of browser DBSC flags**: sessions send risk telemetry via `s-cdn.anthropic.com` (CNAME to Sift) or directly to `api3.siftscience.com`, and upstream clients are adopting Device Bound Session Credentials (DBSC). Blocking fraud endpoints (or exempting them in `NO_PROXY`) or stripping standard browser security features via launch flags introduces high-signal anomalies. Instead, `P17` locks both core and Sift domains onto the **same verified managed exit**, while optional `officialPrivacyFlags` mode only blocks third-party telemetry hosts such as Sentry, Datadog, and Segment.
+
+### Treat sign-up, sign-in, and purchase as high-sensitivity checkpoints
+
+Device attestation endpoints (such as `organizations/{org}/device_check_token`) fire at three critical moments: **`sign_up`**, **`sign_in`**, and **`purchase`**, packaging network exit, proxy state, locale, and device signals together. Always confirm the ClaudeBar gate is armed green with aligned timezone and locale before executing any of those three actions.
 
 ### Note on Sift privacy exposure
 
@@ -68,11 +73,12 @@ While signed into `claude.ai`, page navigation sends the full URL (including con
 
 ## How to verify your setup inside ClaudeBar
 
-1. **Check the live Protection Receipt card**: in Channel Detail (**通道详情** on the Launchpad main-channel card), verify three things—host env-var stripping, same-exit forwarding of Sift beacons alongside core traffic, and whether your fingerprint isolation tier shows an `H17` same-engine multi-account warning.
-2. **Watch three key probes**:
+1. **Check the live Protection Receipt card**: in Channel Detail (**通道详情** on the Launchpad main-channel card), verify host env-var stripping, same-exit forwarding of Sift beacons (`s-cdn` and direct domains), and whether your setup triggers same-engine overlap (`H17`) or cross-device mobile hardware contagion (`H18`).
+2. **Watch three key probes and permanent mobile tombstones**:
    - `P15` (cross-profile isolation): fails closed if two profiles share a cookie or data container.
    - `P19` (permanent device-ID binding): read-only check on CLI `userID` and Desktop `ant-did` to catch cross-profile or host-default collisions.
    - `P05` (ASN purity): flags known datacenter and commercial VPN ASNs; enable `blockDatacenterASN` on a profile or channel if you want datacenter or missing-ASN exits to fail closed.
+   - **Local phone alias & permanent hardware tombstones**: in **Accounts → Account Notes & Overlap Checks**, declare mobile sign-in exposure and an optional short local phone alias (4+ consecutive digits are rejected so no phone/IMEI PII is stored). If an account tied to a phone alias is retired due to a ban, that phone alias remains on the Do-Not-Reuse list **permanently** (exempt from the 30-day IP/card decay window) so future primary accounts never accidentally sign into tainted mobile hardware.
 3. **Maintain off-tool account hygiene**: keep payment cards, emails, and phone numbers distinct across accounts (avoid `+` aliases, dot variants, or sequential email prefixes), and avoid dense sign-ups or card binding within the first 24 hours of a fresh sandbox.
 
 Related reading: [security boundaries](/ClaudeBar-docs/concepts/security/), [session isolation](/ClaudeBar-docs/concepts/sessions/), and [compatibility](/ClaudeBar-docs/reference/compatibility/).
