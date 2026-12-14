@@ -1,5 +1,16 @@
 [
   {
+    "tag_name": "v0.7.4",
+    "name": "ClaudeBar 0.7.4",
+    "body": "账号与出口通道正交解耦（支持账号工作台行内通道选择与无损换绑，保留原通道凭据与会话绑定）；升级诚实五态绿灯门禁（未核验物理出口不亮绿灯）与全 18 条风险超边 R13 引导式修复闭环；加固 Floor A 严格 pf 封底规则、SysExt Anthropic CIDR Fail-Closed 兜底与 NO_PROXY 裸通配符 '*' 敏感域名保留校验。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.7.4",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.7.4/ClaudeBar-0.7.4.dmg",
+    "sha256": "8497f19bb54a4abac24c76cf4be086a72928beed1ad3819a1c75d36605e79269",
+    "published_at": "2026-12-14T14:00:00Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
     "tag_name": "v0.7.3",
     "name": "ClaudeBar 0.7.3",
     "body": "基于 Claude 三端（Android v1.261210.19 / iOS / Mac CLI v2.1.346）风控实证升级跨端隔离：新增零隐私跨端手机设备永久硬件墓碑（豁免 30/180 天冷却衰减，备份导入与恢复后安全巡检完整继承）；新增主应用与 CLI 同构的第 18 条风险超边 H18（手机硬件连坐）与确认豁免即时消音；加固 P17 与 SysExt 对 api3.siftscience.com 直连及父域通配 NO_PROXY 防豁免同源收口；在防护收据与中英文多账号隔离指南同步「桌面 CLI 主力优先、移动端物理隔离及注册/登录/付费三高敏时刻」防污染规程。",
