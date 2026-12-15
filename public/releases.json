@@ -1,5 +1,16 @@
 [
   {
+    "tag_name": "v0.7.8",
+    "name": "ClaudeBar 0.7.8",
+    "body": "根治 SysExt 通配 UDP 捕获导致的宿主 :53 mDNSResponder 阻塞（claude.ai 解析从 30s 降至 4ms 级）及 Claude Desktop 无限 reload；新增 4 秒并发限流 DNS 舱壁与直连目标非熔断降级（不再冻死桌面进程）；升级 P16 并发探查 api.anthropic.com 与 claude.ai 双域证书链；过滤 iTerm2/Parallels 等非浏览器并收口新发现默认未托管；修复冷启动自动核验放行竞态；完成前端未受控告警、分母焦虑与透明代理诚实状态正交对齐。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.7.8",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.7.8/ClaudeBar-0.7.8.dmg",
+    "sha256": "bd01731a61cdb9ef1113ad77fc92e25e72516340df4826beacae8c8920f51276",
+    "published_at": "2026-12-15T15:29:45Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
     "tag_name": "v0.7.7",
     "name": "ClaudeBar 0.7.7",
     "body": "根治 ShadowArchive/IndexedDB 扫描风暴与后台内存峰值（常驻物理内存 493 MB → 89 MB，峰值 690 MB → 368 MB，空闲 CPU 降为 0%）；新增菜单栏零开销被动上下行网速监控；菜单栏与工作台五层全面对齐 Vercel Geist 中性设计系统并上线五态诚实门禁求解器；新增四层应用路由真相矩阵、心智拓扑图与证据抽屉、一键批量托管、P02 分通道脱敏诊断、次级固定回环端口跨重启保持及按构建号隔离 SysExt Mach 服务。",
