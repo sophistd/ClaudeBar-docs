@@ -1,5 +1,27 @@
 [
   {
+    "tag_name": "v0.7.7",
+    "name": "ClaudeBar 0.7.7",
+    "body": "根治 ShadowArchive/IndexedDB 扫描风暴与后台内存峰值（常驻物理内存 493 MB → 89 MB，峰值 690 MB → 368 MB，空闲 CPU 降为 0%）；新增菜单栏零开销被动上下行网速监控；菜单栏与工作台五层全面对齐 Vercel Geist 中性设计系统并上线五态诚实门禁求解器；新增四层应用路由真相矩阵、心智拓扑图与证据抽屉、一键批量托管、P02 分通道脱敏诊断、次级固定回环端口跨重启保持及按构建号隔离 SysExt Mach 服务。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.7.7",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.7.7/ClaudeBar-0.7.7.dmg",
+    "sha256": "706eb6330548bfc689ab2469a23aba7ec23c9f4a25137f97ee4332d2045ccc28",
+    "published_at": "2026-12-15T09:36:30Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
+    "tag_name": "v0.7.6",
+    "name": "ClaudeBar 0.7.6",
+    "body": "彻底完成账号与出口通道主门禁正交解耦（引入唯一主通道真值 activePrimaryChannelID，解决同名已停用旧通道误拦核验与 SysExt 路由错标未放行）；覆盖 Safari WebKit.Networking UDP/QUIC 回落与独立沙箱 PID 真实通道 DNSLock 登记；启动自动清退历史影子账号并支持独立沙箱 Chromium/Gecko 网页登录态只读识别；修复 host:port 掩码截断乱码与 H17 未安装浏览器过滤。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.7.6",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.7.6/ClaudeBar-0.7.6.dmg",
+    "sha256": "5a329cbc43409dcb38823fc188f5df126aa034780d8fc35ca7877dc9d705e087",
+    "published_at": "2026-12-15T02:55:00Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
     "tag_name": "v0.7.4",
     "name": "ClaudeBar 0.7.4",
     "body": "账号与出口通道正交解耦（支持账号工作台行内通道选择与无损换绑，保留原通道凭据与会话绑定）；升级诚实五态绿灯门禁（未核验物理出口不亮绿灯）与全 18 条风险超边 R13 引导式修复闭环；加固 Floor A 严格 pf 封底规则、SysExt Anthropic CIDR Fail-Closed 兜底与 NO_PROXY 裸通配符 '*' 敏感域名保留校验。",
