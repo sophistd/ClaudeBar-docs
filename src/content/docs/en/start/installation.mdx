@@ -15,13 +15,13 @@ sidebar: {"order": 2}
 
 ## Download the notarized release
 
-The latest public release is **ClaudeBar v0.8.2** for macOS 14+ (Apple Silicon), signed with Developer ID and notarized by Apple (the application source repository remains private):
+The latest public release is **ClaudeBar v0.8.3** for macOS 14+ (Apple Silicon), signed with Developer ID and notarized by Apple (the application source repository remains private):
 
-- **Direct DMG download**: [ClaudeBar-0.8.2.dmg](https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.8.2/ClaudeBar-0.8.2.dmg) (~22 MB)
-- **Release notes**: [GitHub Release v0.8.2](https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.8.2)
-- **SHA-256**: `923e5d8db9aa78a56d6dd3d32f54669b95c8d10c7bbd134e88ad2db4bd6152a9`
+- **Direct DMG download**: [ClaudeBar-0.8.3.dmg](https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.8.3/ClaudeBar-0.8.3.dmg) (~22 MB)
+- **Release notes**: [GitHub Release v0.8.3](https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.8.3)
+- **SHA-256**: `520599e92d23aa21bf81dc98b2f80db37dae18e8700debd3deb3aafd8a2bf61b`
 
-This release makes the menu panel change layout by stage (off, verifying, cleared, in use, blocked), enlarging what matters in each stage (it can be turned off in Settings); adds configurable traffic routing rules (including a mainland China IPv4 table) and a unified route bar on the Accounts page (send every account direct or through one pinned exit IP in one click); and extends transparent routing to the Claude Code CLI and browser helper processes. Transparent routing requires a compatible system extension enabled on this Mac; the public DMG does not include privileged extension provisioning profiles.
+This release hides route details in the menu panel while connected and healthy (surfacing them before connection, during reconnect/recheck, or on fault) and presents clean per-account bars for multiple signed-in Claude accounts; hovering any account bar unfolds its 5-hour and 1-week quota rings with reset countdowns, backed by a shared email-merged quota roster. Transparent routing requires a compatible system extension enabled on this Mac; the public DMG does not include privileged extension provisioning profiles.
 
 Open the DMG, drag `ClaudeBar.app` into **Applications**, and launch it. Starting with **v0.6.0**, future updates can be installed directly in **Settings → General → Software Updates** via manual click (with SHA-256, Team ID, and Apple notarization verification before relaunch).
 
