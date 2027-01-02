@@ -15,13 +15,13 @@ sidebar: {"order": 2}
 
 ## Download the notarized release
 
-The latest public release is **ClaudeBar v0.8.4** for macOS 14+ (Apple Silicon), signed with Developer ID and notarized by Apple (the application source repository remains private):
+The latest public release is **ClaudeBar v0.8.5** for macOS 14+ (Apple Silicon), signed with Developer ID and notarized by Apple (the application source repository remains private):
 
-- **Direct DMG download**: [ClaudeBar-0.8.4.dmg](https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.8.4/ClaudeBar-0.8.4.dmg) (~22 MB)
-- **Release notes**: [GitHub Release v0.8.4](https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.8.4)
-- **SHA-256**: `a5b632276c1cdf7533f24aa74c4f63bfe3205941a579b977f54df53ecb2ab49c`
+- **Direct DMG download**: [ClaudeBar-0.8.5.dmg](https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.8.5/ClaudeBar-0.8.5.dmg) (~22 MB)
+- **Release notes**: [GitHub Release v0.8.5](https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.8.5)
+- **SHA-256**: `80a752bb26eca365486fa9d468449b89ad3690b545bc24302435ddbfa8307213`
 
-This release brings the Desktop Accounts workbench onto the same lifecycle-adaptive layout as the Menu Bar: while connected with a healthy unified route it hides route controls and presents clean multi-account bars where hovering any account unfolds its 5-hour and 1-week quota rings with reset countdowns; before connection, while verifying, or on fault it foregrounds the stage action card and unified route bar, with a shared Settings toggle to restore the fixed layout. Transparent routing requires a compatible system extension enabled on this Mac; the public DMG does not include privileged extension provisioning profiles.
+This release fixes multi-browser quota sniffing and enforces single-owner container attribution across Safari, Firefox/Zen, and Chromium profiles (eliminating cross-account contamination and surfacing inline Full Disk Access guidance when needed), and redesigns the Desktop Accounts workbench into a five-zone native workstation layout with top account tabs, clean hardware-bay quota cards, inline profile renaming in the pure right property inspector, and a dedicated bottom status bar for gate and route controls. Transparent routing requires a compatible system extension enabled on this Mac; the public DMG does not include privileged extension provisioning profiles.
 
 Open the DMG, drag `ClaudeBar.app` into **Applications**, and launch it. Starting with **v0.6.0**, future updates can be installed directly in **Settings → General → Software Updates** via manual click (with SHA-256, Team ID, and Apple notarization verification before relaunch).
 

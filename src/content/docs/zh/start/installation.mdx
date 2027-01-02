@@ -16,13 +16,13 @@ sidebar: {"order": 2}
 
 ## 从哪里下载公证版安装包？
 
-当前最新公开版本为 **ClaudeBar v0.8.4**（macOS 14+，Apple Silicon，已通过 Developer ID 签名与 Apple 公证，应用源码仓仍保持私有）：
+当前最新公开版本为 **ClaudeBar v0.8.5**（macOS 14+，Apple Silicon，已通过 Developer ID 签名与 Apple 公证，应用源码仓仍保持私有）：
 
-- **直接下载 DMG**：[ClaudeBar-0.8.4.dmg](https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.8.4/ClaudeBar-0.8.4.dmg)（约 22 MB）
-- **发布页与更新记录**：[GitHub Release v0.8.4](https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.8.4)
-- **SHA-256 校验值**：`a5b632276c1cdf7533f24aa74c4f63bfe3205941a579b977f54df53ecb2ab49c`
+- **直接下载 DMG**：[ClaudeBar-0.8.5.dmg](https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.8.5/ClaudeBar-0.8.5.dmg)（约 22 MB）
+- **发布页与更新记录**：[GitHub Release v0.8.5](https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.8.5)
+- **SHA-256 校验值**：`80a752bb26eca365486fa9d468449b89ad3690b545bc24302435ddbfa8307213`
 
-本版本将 Desktop 工作台「账号」页与菜单栏统一到同一套生命周期动态布局：已接通且路线统一健康时自动隐藏路线栏与行内绑定槽，以纯净多账号栏目展示全部已登录账号，悬停任意账号栏原地展开「5 小时」与「1 周」两个大圆环与重置倒计时；未开启、核验中或路线故障时自动突出行动卡与全局路线栏，并可在设置中一键切回固定版式。透明路由需本机已启用兼容的系统扩展，公开 DMG 不含特权扩展描述文件。
+本版本修复多浏览器、多账号并发嗅探与单源额度归属（新增 Safari 与 Firefox / Zen 会话读取、Chromium 过期过滤与严格容器隔离归属，并在缺少完全磁盘访问权限时原地提示授权），同时将 Desktop「账号」工作台重构为五区原生布局：顶栏放账号编号与邮箱/自定义名称切换，主窗口以实体仪表舱卡展示 5 小时 / 7 天比例水位与客户端状态，右侧纯属性表单支持直接重命名任意账号，底栏承接门禁与路线切换。透明路由需本机已启用兼容的系统扩展，公开 DMG 不含特权扩展描述文件。
 
 安装步骤：打开下载好的 DMG，将 `ClaudeBar.app` 拖入「应用程序」文件夹后启动即可。从 **v0.6.0** 起，后续新版本可在应用内 **设置 → 通用 → 软件更新** 手动点击「下载并更新」，自动校验 SHA-256 与 Apple 公证签名后一键重启替换。
 

@@ -1,5 +1,16 @@
 [
   {
+    "tag_name": "v0.8.5",
+    "name": "ClaudeBar 0.8.5",
+    "body": "多浏览器单源额度归属与 Safari / Gecko 嗅探修复：新增 Safari Cookies.binarycookies 与 Firefox / Zen moz_cookies 会话读取、Chromium 过期 Cookie 过滤与容器级隔离归属，解决多账号跨浏览器串号与漏显第 3 个账号的问题，缺少 Safari 完全磁盘访问权限时原地提示并一键打开设置；Desktop 账号工作台重构为五区原生布局——顶栏专放账号编号与邮箱/自定义名称切换，主窗口以实体仪表舱卡展示 5 小时 / 7 天比例水位与带运行圆点的客户端直启按钮，右侧纯属性表单支持直接在线重命名任意账号，底栏承接门禁与路线切换。公开 DMG 不含特权系统扩展描述文件。",
+    "html_url": "https://github.com/sophistd/ClaudeBar-docs/releases/tag/v0.8.5",
+    "dmg_url": "https://github.com/sophistd/ClaudeBar-docs/releases/download/v0.8.5/ClaudeBar-0.8.5.dmg",
+    "sha256": "80a752bb26eca365486fa9d468449b89ad3690b545bc24302435ddbfa8307213",
+    "published_at": "2027-01-02T10:16:43Z",
+    "prerelease": false,
+    "draft": false
+  },
+  {
     "tag_name": "v0.8.4",
     "name": "ClaudeBar 0.8.4",
     "body": "Desktop 工作台「账号」页与菜单栏统一接入生命周期动态布局：未开启、核验中或路线故障时突出对应行动卡与全局路线栏；已接通且路线统一健康时自动隐藏路线栏与行内绑定槽（右上角「路线」按钮与单行滑块随时可展开，路线分叉、IP 偏移或重连时自动浮出）；以纯净多账号栏目展示配置账号与浏览器登录账号，悬停任意账号栏原地展开「5 小时」与「1 周」两个大圆环、重置倒计时与登录端信息；近 180 天历史统计折叠收纳，设置中的「界面随阶段动态变化」同时控制菜单栏与工作台。公开 DMG 不含特权系统扩展描述文件。",
